@@ -154,3 +154,26 @@ Exit gate: Live on HTTPS
 - [ ] First deploy and seed, plus `backup.sh` with a nightly cron and an off-server copy.
 - [ ] Set up the tills: install the PWA, set device codes, configure the printer (no margins/headers, kiosk printing). LAN-only: install the Caddy root CA.
 - [ ] Enter real staff, products and opening stock, then train the staff.
+
+## Phase 10 — Desktop app (pos-desktop)
+Exit gate: POS.exe runs on Windows
+
+Separate repo: https://github.com/oupiseyit/pos-desktop (its own `docs/CHECKLIST.md` has the per-step detail).
+
+- [x] New repo `oupiseyit/pos-desktop`: plan, `CLAUDE.md`, checklist, v2 mockups. Stack: .NET 10 WinForms · EF Core 10 · SQLite · xUnit.
+- [x] 1. Solution: `PosDesktop.Core` (logic, any OS), `PosDesktop` (WinForms), `PosDesktop.Tests`.
+- [x] 2. `Totals.cs`: port of `computeTotals` in `decimal`, same 6 cases as `totals.test.ts`.
+- [x] 3. SQLite model from `schema.prisma`, initial migration, seed (first-run owner + demo data).
+- [x] 4. Auth: first-run owner, back-office login, PIN with 5-try / 15-min lockout; A2 PIN, B1 login.
+- [x] 5. Catalog: B3 Products, B4 Categories, B10 Settings with live receipt preview.
+- [x] 6. Sale flow: A3 Sell, A4 Customer, A5 Pay (cash/card/split), A6 Receipt + auto-print.
+- [x] 7. B5 Inventory: receive, count, movements, low stock (stock = Σ movements).
+- [x] 8. A7 Recent sales, B6 Sales (reprint, void), B7 Customers, B9 Staff.
+- [x] 9. B2 Dashboard and B8 Reports (daily, products, cashiers, payments + expected cash, low stock, inventory value, CSV).
+- [x] 10. Single-file `POS.exe` (win-x64, SQLite bundled), GitHub Actions CI, release `v1.0.0`.
+  - 79 xUnit tests pass on every push; the exe is built on Windows in CI.
+- [ ] Run every screen on a real Windows PC (steps 1–9 "Windows:" checks in `docs/CHECKLIST.md`).
+  - First run + demo data, PIN lockout, back-office login.
+  - Sale with discount, customer and split payment; receipt prints.
+  - Receive / count stock, void a sale, staff unlock, reports + CSV in Excel.
+- [ ] `POS.exe` from the v1.0.0 release runs on a clean Windows PC with no .NET installed, printing to the thermal printer.
